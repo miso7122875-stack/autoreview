@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>연세고운미소치과 분당점 · 리뷰 작성</title>
+<style>
+  @font-face { font-family:'Pretendard'; font-weight:400; src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2') format('woff2'); }
+  @font-face { font-family:'Pretendard'; font-weight:600; src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-SemiBold.woff2') format('woff2'); }
+  @font-face { font-family:'Pretendard'; font-weight:700; src:url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff2/Pretendard-Bold.woff2') format('woff2'); }
+
+  :root{
+    --teal:#1F5E56; --teal-deep:#163C38; --teal-soft:#E7F1EE;
+    --blue:#3B6FE0; --blue-soft:#EAF0FE;
+    --ivory:#FBF9F5; --gold:#C99A3D;
+    --ink:#1B2422; --ink-soft:#6B756F; --line:#E7E4DC;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{ font-family:'Pretendard',-apple-system,sans-serif; background:var(--ivory); color:var(--ink); display:flex; justify-content:center; }
+  .phone{ width:100%; max-width:430px; min-height:100vh; background:#fff; display:flex; flex-direction:column; }
+
+  .header{ background:linear-gradient(160deg,var(--teal-deep),var(--teal)); color:#fff; padding:26px 24px 28px; }
+  .eyebrow{ font-size:12px; letter-spacing:.12em; color:#F2E4C4; font-weight:600; margin-bottom:6px; }
+  .clinic{ font-size:20px; font-weight:700; line-height:1.4; margin:0; }
+
+  .scroll{ flex:1; padding:22px 22px 110px; }
+
+  /* --- 별점 (사전 필터) --- */
+  .rate-card{ text-align:center; padding:18px 10px 22px; border-bottom:1px solid var(--line); margin-bottom:22px; }
+  .rate-q{ font-size:15.5px; font-weight:700; margin-bottom:12px; }
+  .stars{ display:flex; justify-content:center; gap:8px; margin-bottom:6px; }
+  .star-btn{ background:none; border:none; font-size:34px; color:var(--line); cursor:pointer; padding:2px; }
+  .star-btn.filled{ color:var(--gold); }
+  .rate-label{ font-size:12.5px; color:var(--ink-soft); min-height:16px; }
+
+  /* --- 섹션 --- */
+  .section{ margin-bottom:26px; }
+  .sec-head{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--teal); margin-bottom:6px; }
+  .badge{ width:19px; height:19px; border-radius:50%; background:var(--teal); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  .sec-q{ font-size:15.5px; font-weight:700; margin:0 0 12px; }
+  .sec-note{ font-size:12px; color:var(--ink-soft); margin:-8px 0 12px; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .opt{
+    border:1.5px solid var(--line); border-radius:14px; padding:16px 10px;
+    text-align:center; cursor:pointer; background:#fff; transition:all .15s ease;
+  }
+  .opt .ic{ font-size:22px; margin-bottom:8px; }
+  .opt .lb{ font-size:13.5px; font-weight:600; color:var(--ink); }
+  .opt .sub{ font-size:11px; color:var(--ink-soft); margin-top:2px; }
+  .opt.sel{ border-color:var(--blue); background:var(--blue-soft); }
+  .opt.sel .lb{ color:var(--blue); }
+  .grid3 .opt{ padding:14px 6px; }
+  .grid3 .ic{ font-size:20px; margin-bottom:6px; }
+  .grid3 .lb{ font-size:12px; }
+
+  .lang-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .lang-row .opt{ padding:12px 4px; }
+  .lang-row .ic{ font-size:20px; margin-bottom:6px; }
+  .lang-row .lb{ font-size:12px; }
+
+  .disclaimer{ font-size:11.5px; color:var(--ink-soft); background:#F5F3EC; border-radius:10px; padding:12px 14px; line-height:1.6; margin-bottom:22px; }
+
+  /* --- 생성 결과 --- */
+  .result-card{ border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; background:#fff; }
+  .result-label{ font-size:11.5px; font-weight:700; color:var(--teal); margin-bottom:10px; }
+  textarea.gen{ width:100%; min-height:120px; border:none; background:var(--teal-soft); border-radius:12px; padding:14px; font-family:inherit; font-size:14.5px; line-height:1.7; color:var(--ink); resize:vertical; }
+  textarea.gen:focus{ outline:2px solid var(--teal); }
+  .regen-row{ display:flex; gap:8px; margin-top:10px; }
+  .small-btn{ flex:1; font-size:12.5px; font-weight:600; padding:9px; border-radius:20px; border:1px solid var(--teal); background:#fff; color:var(--teal); cursor:pointer; }
+  .small-btn.copied{ background:var(--teal); color:#fff; }
+
+  /* --- 하단 고정 버튼 --- */
+  .bottom-bar{ position:fixed; left:50%; transform:translateX(-50%); bottom:0; width:100%; max-width:430px; background:#fff; border-top:1px solid var(--line); padding:14px 22px 20px; }
+  .btn{ width:100%; padding:15px; border-radius:14px; border:none; font-size:15px; font-weight:700; cursor:pointer; }
+  .btn-primary{ background:var(--teal); color:#fff; }
+  .btn-primary:disabled{ background:#CBD4D1; }
+  .btn-gold{ background:var(--gold); color:#fff; margin-top:8px; }
+  .btn-ghost{ background:transparent; color:var(--ink-soft); border:1px solid var(--line); margin-top:8px; }
+
+  .hidden{ display:none !important; }
+  .private-note{ background:#F4EDE8; border-radius:12px; padding:13px 15px; font-size:12.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:14px; }
+  input[type=text],textarea.plain{ width:100%; border:1px solid var(--line); border-radius:12px; padding:14px; font-family:inherit; font-size:14px; margin-bottom:14px; }
+  textarea.plain{ min-height:120px; resize:vertical; }
+  .done{ text-align:center; padding:60px 20px; }
+  .done .ic{ font-size:40px; margin-bottom:14px; }
+  .done h3{ font-size:17px; margin:0 0 8px; }
+  .done p{ font-size:13.5px; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="header">
+    <div class="eyebrow">진료 후기 작성</div>
+    <h1 class="clinic">연세고운미소치과 분당점</h1>
+  </div>
+
+  <div class="scroll">
+
+    <!-- 별점 필터 -->
+    <div id="rateCard" class="rate-card">
+      <div class="rate-q">오늘 진료, 만족스러우셨나요?</div>
+      <div class="stars" id="stars">
+        <button class="star-btn" data-v="1">★</button>
+        <button class="star-btn" data-v="2">★</button>
+        <button class="star-btn" data-v="3">★</button>
+        <button class="star-btn" data-v="4">★</button>
+        <button class="star-btn" data-v="5">★</button>
+      </div>
+      <div class="rate-label" id="rateLabel">별을 눌러주세요</div>
+    </div>
+
+    <!-- ⭐4~5점일 때만 노출되는 리뷰 작성 폼 -->
+    <div id="formArea" class="hidden">
+
+      <div class="section">
+        <div class="sec-head"><span class="badge">1</span>작성방식</div>
+        <div class="sec-q">리뷰를 어떻게 작성할까요?</div>
+        <div class="grid2" id="modeOpts">
+          <div class="opt" data-key="ai"><div class="ic">✨</div><div class="lb">AI 문구 생성</div><div class="sub">선택값 기반 자동 작성</div></div>
+          <div class="opt" data-key="manual"><div class="ic">✍️</div><div class="lb">직접 입력</div><div class="sub">내가 직접 작성</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="badge">2</span>방문유형</div>
+        <div class="sec-q">이번 방문은 어떤 형태였나요?</div>
+        <div class="grid2" id="visitOpts">
+          <div class="opt" data-key="first"><div class="ic">🆕</div><div class="lb">처음 방문</div><div class="sub">첫 진료·상담</div></div>
+          <div class="opt" data-key="return"><div class="ic">🔁</div><div class="lb">재방문</div><div class="sub">다시 방문</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="badge">3</span>언어선택</div>
+        <div class="sec-q">어떤 언어로 리뷰를 작성할까요?</div>
+        <div class="lang-row" id="langOpts">
+          <div class="opt" data-key="ko"><div class="ic">🇰🇷</div><div class="lb">한국어</div></div>
+          <div class="opt" data-key="en"><div class="ic">🇺🇸</div><div class="lb">English</div></div>
+          <div class="opt" data-key="ja"><div class="ic">🇯🇵</div><div class="lb">日本語</div></div>
+          <div class="opt" data-key="zh"><div class="ic">🇨🇳</div><div class="lb">中文</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="badge">4</span>원장선택</div>
+        <div class="sec-q">어느 원장님께 진료받으셨나요?</div>
+        <div class="sec-note">원장님 성함이 리뷰 문구에 자연스럽게 들어갑니다.</div>
+        <div class="grid3" id="docOpts"></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head"><span class="badge">5</span>치료선택</div>
+        <div class="sec-q">어떤 치료를 받으셨나요?</div>
+        <div class="grid2" id="treatOpts"></div>
+      </div>
+
+      <div class="section" id="expSection">
+        <div class="sec-head"><span class="badge">6</span>경험선택</div>
+        <div class="sec-q">어떤 점이 좋으셨나요?</div>
+        <div class="sec-note">최대 2개까지 선택할 수 있어요.</div>
+        <div class="grid2" id="expOpts"></div>
+      </div>
+
+      <div class="disclaimer">생성된 문구는 참고용입니다. 실제 방문 경험과 다르거나 과장된 표현이 있다면 직접 수정한 후 등록해 주세요.</div>
+
+      <!-- 결과 -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-label" id="resultLabel">AI 추천 후기 문구 (직접 수정 가능)</div>
+        <textarea class="gen" id="genText" placeholder="여기에 리뷰 내용이 표시됩니다."></textarea>
+        <div class="regen-row">
+          <button class="small-btn" id="regenBtn">🔄 다시 만들기</button>
+          <button class="small-btn" id="copyBtn">복사하기</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 저평점: 비공개 피드백 -->
+    <div id="lowRateArea" class="hidden">
+      <div class="sec-q">불편했던 점을 알려주세요</div>
+      <p class="sec-note" style="margin-top:0;">작성해주신 내용은 공개 게시되지 않고 원장님과 관리팀에게만 전달됩니다.</p>
+      <input type="text" id="nameInput" placeholder="성함 (선택)">
+      <textarea class="plain" id="feedbackInput" placeholder="어떤 점이 아쉬우셨는지 편하게 적어주세요."></textarea>
+      <div class="private-note">📩 이 내용은 병원 내부 담당자에게만 전달되며, 필요 시 원장님이 직접 연락드릴 수 있습니다.</div>
+      <button class="btn btn-primary" id="sendFeedback" style="margin-bottom:20px;">담당자에게 전달하기</button>
+    </div>
+
+    <!-- 완료 화면 -->
+    <div id="doneArea" class="hidden done">
+      <div class="ic">✅</div>
+      <h3 id="doneTitle">감사합니다</h3>
+      <p id="doneSub"></p>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar" id="bottomBar">
+    <button class="btn btn-primary" id="mainBtn" disabled>후기 문구 만들기 ✨</button>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================================
+   ★★★ 직원용 편집 구역 ★★★
+   아래 4개 목록(DIRECTORS / TREATMENTS / EXPERIENCES / CLOSERS)만 수정하면
+   화면 항목과 리뷰 문장이 자동으로 바뀝니다. 코드 지식이 없어도 됩니다.
+
+   ▶ 항목 추가 방법 : 기존 { ... }, 블록 하나를 통째로 복사해서
+     바로 아래에 붙여넣고, 이름/문장만 바꾸면 끝입니다.
+     (마지막 항목 뒤에도 쉼표(,)가 빠지지 않았는지만 확인하세요)
+
+   ▶ phrases 안의 문장을 많이 넣을수록 환자마다 리뷰가 더 다양해집니다.
+     각 항목당 한국어(ko) 문장을 최소 3개 이상 유지해 주세요.
+   ============================================================================ */
+
+  /* ── ① 원장님 목록 ──
+     name : 언어별로 표시될 원장님 성함
+     phrases : {name} 자리에 성함이 자동으로 들어갑니다 */
+  const DIRECTORS = [
+    { key:'kimjs', icon:'👨‍⚕️',
+      name:{ ko:'김정석 원장님', en:'Dr. Jeongseok Kim', ja:'キム・ジョンソク院長', zh:'金正锡院长' },
+      label:'김정석 원장님',
+      phrases:{
+        ko:[
+          '{name}께 진료받았는데,',
+          '{name}이 직접 꼼꼼하게 봐주셨는데,',
+          '{name}께 상담과 치료를 받았는데,',
+          '{name} 진료를 받고 왔는데,'
+        ],
+        en:['I was treated by {name}, and','{name} personally took care of my treatment, and'],
+        ja:['{name}に診ていただきましたが、','{name}が丁寧に診てくださって、'],
+        zh:['我是{name}给我看的诊，','由{name}亲自为我治疗，']
+      }},
+    { key:'kimcs', icon:'👨‍⚕️',
+      name:{ ko:'김철순 원장님', en:'Dr. Cheolsoon Kim', ja:'キム・チョルスン院長', zh:'金哲淳院长' },
+      label:'김철순 원장님',
+      phrases:{
+        ko:[
+          '{name}께 진료받았는데,',
+          '{name}이 직접 세심하게 봐주셨는데,',
+          '{name}께 상담부터 치료까지 받았는데,',
+          '{name} 진료를 받았는데,'
+        ],
+        en:['I was treated by {name}, and','{name} personally took care of my treatment, and'],
+        ja:['{name}に診ていただきましたが、','{name}が丁寧に診てくださって、'],
+        zh:['我是{name}给我看的诊，','由{name}亲自为我治疗，']
+      }},
+    { key:'none', icon:'🏥',
+      name:{ ko:'', en:'', ja:'', zh:'' },
+      label:'선택 안 함',
+      phrases:{ ko:[''], en:[''], ja:[''], zh:[''] }}
+  ];
+
+  /* ── ② 치료 항목 목록 ── */
+  const TREATMENTS = [
+    { key:'implant', icon:'🦷', label:'임플란트', phrases:{
+        ko:['임플란트 시술을 받았는데','임플란트 치료 과정에서','임플란트를 여기서 했는데','임플란트 상담부터 수술까지 받았는데'],
+        en:['I got an implant procedure and','during my implant treatment,'],
+        ja:['インプラント治療を受けましたが','インプラントの相談から手術まで受けましたが'],
+        zh:['我做了种植牙治疗，','从种植牙咨询到手术都在这里做的，']
+    }},
+    { key:'caries', icon:'🔬', label:'충치·신경치료', phrases:{
+        ko:['충치·신경치료를 받았는데','충치 치료를 받으러 갔다가','신경치료를 받았는데','충치가 있어서 치료받았는데'],
+        en:['I had a cavity/root canal treatment and','I went in for a cavity and'],
+        ja:['虫歯・神経治療を受けましたが','虫歯の治療で通いましたが'],
+        zh:['我做了蛀牙/根管治疗，','因为蛀牙来治疗，']
+    }},
+    { key:'ortho', icon:'😁', label:'교정', phrases:{
+        ko:['교정 치료를 받았는데','아이 교정 치료를 맡겼는데','교정 상담부터 진행까지 받아봤는데','여기서 교정을 시작했는데'],
+        en:['I got orthodontic treatment and','I started my braces here and'],
+        ja:['矯正治療を受けましたが','こちらで矯正を始めましたが'],
+        zh:['我做了牙齿矫正，','在这里开始了矫正治疗，']
+    }},
+    { key:'prosthetic', icon:'🦷', label:'보철·크라운', phrases:{
+        ko:['보철·크라운 치료를 받았는데','크라운 치료를 받았는데','보철 치료를 받으러 다녔는데'],
+        en:['I had a crown/prosthetic treatment and'],
+        ja:['補綴・クラウン治療を受けましたが'],
+        zh:['我做了牙冠/修复治疗，']
+    }},
+    { key:'whitening', icon:'✨', label:'미백·스케일링', phrases:{
+        ko:['미백·스케일링을 받았는데','스케일링 받으러 갔는데','정기 스케일링을 받았는데'],
+        en:['I had teeth whitening/scaling and'],
+        ja:['ホワイトニング・スケーリングを受けましたが'],
+        zh:['我做了美白/洁牙，']
+    }},
+    { key:'wisdom', icon:'🪥', label:'사랑니 발치', phrases:{
+        ko:['사랑니 발치를 받았는데','사랑니를 뽑으러 갔는데','사랑니 발치를 여기서 했는데'],
+        en:['I had my wisdom tooth extracted and'],
+        ja:['親知らずの抜歯を受けましたが'],
+        zh:['我拔了智齿，']
+    }},
+    { key:'overall', icon:'💙', label:'전반적 만족', phrases:{
+        ko:['진료 전체적으로 만족스러웠는데','전반적으로 진료가 좋았는데','다녀본 소감을 말하자면'],
+        en:['Overall the treatment was satisfying and'],
+        ja:['全体的に満足のいく診療でしたが'],
+        zh:['整体治疗都很满意，']
+    }}
+  ];
+
+  /* ── ③ 좋았던 점 목록 ── */
+  const EXPERIENCES = [
+    { key:'kind', icon:'💬', label:'친절한 설명', phrases:{
+        ko:['상담과 설명이 {adv} 친절했어요.','설명이 자세하고 이해하기 쉬웠어요.','궁금한 걸 물어보면 하나하나 쉽게 설명해주셨어요.','치료 전에 과정을 충분히 설명해주셔서 좋았어요.'],
+        en:['the explanation was very kind and clear.','they explained everything in detail.'],
+        ja:['説明がとても丁寧で分かりやすかったです。','治療前の説明が十分で安心できました。'],
+        zh:['讲解非常亲切易懂。','治疗前的说明很充分。']
+    }},
+    { key:'painless', icon:'🤲', label:'통증 배려', phrases:{
+        ko:['통증을 세심하게 배려해주셔서 편하게 치료받았어요.','생각보다 아프지 않게 잘 봐주셨어요.','치료 중에도 계속 괜찮은지 확인해주셔서 안심됐어요.','마취부터 신경 써주셔서 거의 안 아팠어요.'],
+        en:['they were very careful about pain management.','it hurt much less than I expected.'],
+        ja:['痛みへの配慮が細やかで安心できました。','思ったより痛くなくて驚きました。'],
+        zh:['对疼痛管理很细心，治疗过程很舒适。','比想象中疼得少很多。']
+    }},
+    { key:'no_overtreat', icon:'✅', label:'과잉진료 없음', phrases:{
+        ko:['불필요한 치료 권유 없이 꼭 필요한 것만 설명해주셨어요.','과잉진료 없이 필요한 치료만 권해주셔서 신뢰가 갔어요.','다른 곳에서 권유받았던 치료도 여기선 필요 없다고 솔직하게 말해주셨어요.'],
+        en:['there was no unnecessary treatment recommended.','they were honest about what I actually needed.'],
+        ja:['過剰な治療をすすめられることがありませんでした。','必要な治療だけを正直に提案してくれました。'],
+        zh:['没有推荐不必要的治疗，很实在。','只建议真正需要的治疗，很值得信赖。']
+    }},
+    { key:'clean', icon:'🧹', label:'청결·위생', phrases:{
+        ko:['병원이 항상 깨끗하고 위생관리가 잘 되어 있었어요.','내부가 {adv} 깨끗하고 쾌적했어요.','위생 관리가 잘 되어 있어서 안심하고 다닐 수 있었어요.'],
+        en:['the clinic was always clean and hygienic.'],
+        ja:['院内がいつも清潔で衛生管理も良かったです。'],
+        zh:['诊所一直很干净，卫生管理也很好。']
+    }},
+    { key:'price', icon:'💰', label:'합리적 가격', phrases:{
+        ko:['비용 설명이 투명하고 합리적이었어요.','치료 전에 비용을 미리 자세히 안내해주셔서 좋았어요.','비용 부담을 고려해서 여러 선택지를 제안해주셨어요.'],
+        en:['the pricing was transparent and reasonable.'],
+        ja:['費用の説明が明確で良心的でした。'],
+        zh:['费用说明透明合理。']
+    }},
+    { key:'director', icon:'👨‍⚕️', label:'원장님이 좋아요', phrases:{
+        ko:['원장님이 실력도 좋고 친절하셔서 믿음이 갔어요.','원장님이 꼼꼼하게 직접 봐주셔서 만족스러웠어요.','원장님이 환자 입장에서 설명해주셔서 신뢰가 생겼어요.','원장님 경력이 오래되셔서 그런지 진료가 안정감 있었어요.'],
+        en:['the director was skilled and kind.','the director personally handled everything with care.'],
+        ja:['院長先生の技術と対応がとても良かったです。','院長先生が直接丁寧に診てくださいました。'],
+        zh:['院长医术好，态度也很亲切。','院长亲自细心诊治，很满意。']
+    }},
+    { key:'staff', icon:'🧑‍🤝‍🧑', label:'직원이 좋아요', phrases:{
+        ko:['직원분들이 다들 친절하고 세심하게 챙겨주셨어요.','데스크부터 진료실까지 직원분들이 {adv} 친절했어요.','치위생사 선생님들이 세심하게 배려해주셨어요.'],
+        en:['the staff were all kind and attentive.'],
+        ja:['スタッフの皆さんがとても親切でした。'],
+        zh:['工作人员都很热情周到。']
+    }},
+    { key:'everytime', icon:'😊', label:'매번 올 때마다 만족해요', phrases:{
+        ko:['갈 때마다 항상 만족스러워서 계속 다니고 있어요.','매번 올 때마다 한결같아서 믿고 다녀요.','올 때마다 만족스러워서 가족들도 여기로 다녀요.'],
+        en:["I'm satisfied every single time I visit."],
+        ja:['行くたびにいつも満足しています。'],
+        zh:['每次去都很满意，一直在这里看牙。']
+    }},
+    { key:'wait', icon:'⏱️', label:'짧은 대기시간', phrases:{
+        ko:['예약 시간에 맞춰 진료를 봐주셔서 대기가 거의 없었어요.','대기 시간이 짧아서 좋았어요.','예약제라 기다리지 않고 바로 진료받았어요.'],
+        en:['there was almost no waiting time.'],
+        ja:['待ち時間がほとんどありませんでした。'],
+        zh:['几乎不用等待，按预约时间就诊。']
+    }},
+    { key:'revisit', icon:'🔁', label:'재방문 의향', phrases:{
+        ko:['다음에도 꼭 다시 방문하고 싶어요.','앞으로 치과는 계속 여기로 다니려고요.','정기검진도 여기서 받기로 했어요.'],
+        en:['I definitely want to come back again.'],
+        ja:['またぜひ利用したいと思います。'],
+        zh:['以后还想再来这里就诊。']
+    }}
+  ];
+
+  /* ── ④ 마무리 문장 목록 ── */
+  const CLOSERS = {
+    ko:[
+      '다음에도 여기서 진료받으려고요. 추천합니다!',
+      '만족스러운 진료였습니다. 주변에도 추천하고 싶어요.',
+      '앞으로도 계속 다닐 것 같아요. 감사합니다.',
+      '치과 고민하시는 분들께 추천드려요.',
+      '분당에서 치과 찾으신다면 가보셔도 좋을 것 같아요.',
+      '전반적으로 만족스러운 경험이었습니다.'
+    ],
+    en:['I would definitely recommend this clinic.','Overall a great experience, thank you!','Highly recommended if you need a dentist in Bundang.'],
+    ja:['また利用したいですし、おすすめです。','とても満足のいく診療でした。','盆唐で歯科をお探しの方におすすめします。'],
+    zh:['非常推荐这家诊所，还会再来。','整体体验很满意，谢谢！','在盆唐找牙科的话推荐这里。']
+  };
+
+/* ============================================================================
+   ★★★ 여기까지가 직원 편집 구역입니다. 아래 코드는 수정하지 마세요. ★★★
+   ============================================================================ */
+
+  const OPENERS = {
+    ko:['연세고운미소치과 분당점에서 ','분당 연세고운미소치과에서 ','수내동 연세고운미소치과에서 ','',''],
+    en:['At Yonsei Goun Miso Dental Bundang, ',''],
+    ja:['延世コウンミソ歯科 盆唐店で','',''],
+    zh:['在延世高云美笑齿科盆唐店，','']
+  };
+  const VISIT_PHRASES = {
+    first:{
+      ko:['처음 방문했는데 ','첫 방문이었는데 ','지인 추천으로 처음 가봤는데 ',''],
+      en:['It was my first visit and ',''],
+      ja:['初めて伺いましたが、',''],
+      zh:['第一次来这里，','']
+    },
+    return:{
+      ko:['꾸준히 다니고 있는데 ','이번에도 방문했는데 ','몇 번째 방문인데 ',''],
+      en:["I've been coming here regularly and ",''],
+      ja:['何度か通っていますが、',''],
+      zh:['一直在这里看牙，','']
+    }
+  };
+  const CONNECTORS = {
+    ko:['특히 ','무엇보다 ','그리고 ','또 ',''],
+    en:['Also, ','And ',''],
+    ja:['特に','それに',''],
+    zh:['特别是','而且','']
+  };
+  const ADVERBS = {
+    ko:['정말','너무','참','진짜','아주'],
+    en:['really'], ja:['とても'], zh:['非常']
+  };
+
+  const GOOGLE_REVIEW_URL = 'https://search.google.com/local/writereview?placeid=ChIJEWAuXMZZezURFZ6vJV_Hqi4';
+
+  let rating = 0;
+  let mode = null, visit = null, lang = null, doctor = null, treat = null;
+  let selectedExps = new Set();
+  const EXP_MAX = 2;
+  const recentTexts = [];   // 중복 방지용 최근 생성 문구 기록
+
+  // 별점
+  const stars = document.querySelectorAll('.star-btn');
+  const rateLabels = {1:'많이 아쉬웠어요',2:'조금 아쉬웠어요',3:'보통이었어요',4:'좋았어요',5:'최고예요!'};
+  stars.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      rating = parseInt(btn.dataset.v);
+      stars.forEach(s=> s.classList.toggle('filled', parseInt(s.dataset.v) <= rating));
+      document.getElementById('rateLabel').textContent = rateLabels[rating];
+      if(rating >= 4){
+        document.getElementById('formArea').classList.remove('hidden');
+        document.getElementById('lowRateArea').classList.add('hidden');
+        document.getElementById('bottomBar').classList.remove('hidden');
+      } else {
+        document.getElementById('formArea').classList.add('hidden');
+        document.getElementById('lowRateArea').classList.remove('hidden');
+        document.getElementById('bottomBar').classList.add('hidden');
+      }
+    });
+  });
+
+  function singleSelect(container, onPick){
+    container.querySelectorAll('.opt').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        container.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+        el.classList.add('sel');
+        onPick(el.dataset.key);
+        checkReady();
+      });
+    });
+  }
+
+  function buildOpts(container, items){
+    container.innerHTML = '';
+    items.forEach(it=>{
+      const d = document.createElement('div');
+      d.className = 'opt';
+      d.dataset.key = it.key;
+      d.innerHTML = `<div class="ic">${it.icon}</div><div class="lb">${it.label}</div>`;
+      container.appendChild(d);
+    });
+  }
+
+  buildOpts(document.getElementById('docOpts'), DIRECTORS);
+  buildOpts(document.getElementById('treatOpts'), TREATMENTS);
+  buildOpts(document.getElementById('expOpts'), EXPERIENCES);
+
+  singleSelect(document.getElementById('modeOpts'), v=>{ mode=v; });
+  singleSelect(document.getElementById('visitOpts'), v=>{ visit=v; });
+  singleSelect(document.getElementById('langOpts'), v=>{ lang=v; });
+  singleSelect(document.getElementById('docOpts'), v=>{ doctor=v; });
+  singleSelect(document.getElementById('treatOpts'), v=>{ treat=v; });
+
+  // 경험: 최대 2개 복수 선택
+  document.getElementById('expOpts').querySelectorAll('.opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const k = el.dataset.key;
+      if(selectedExps.has(k)){ selectedExps.delete(k); el.classList.remove('sel'); }
+      else{
+        if(selectedExps.size >= EXP_MAX){
+          // 가장 먼저 선택한 항목을 해제
+          const first = selectedExps.values().next().value;
+          selectedExps.delete(first);
+          const firstEl = document.querySelector(`#expOpts .opt[data-key="${first}"]`);
+          if(firstEl) firstEl.classList.remove('sel');
+        }
+        selectedExps.add(k); el.classList.add('sel');
+      }
+      checkReady();
+    });
+  });
+
+  function checkReady(){
+    const mainBtn = document.getElementById('mainBtn');
+    if(mode === 'manual'){
+      mainBtn.disabled = !(visit && lang);
+      mainBtn.textContent = '리뷰 작성 시작하기 ✍️';
+    } else {
+      mainBtn.disabled = !(mode && visit && lang && doctor && treat && selectedExps.size > 0);
+      mainBtn.textContent = '후기 문구 만들기 ✨';
+    }
+  }
+
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function fillAdv(str, L){ return str.replace('{adv}', pick(ADVERBS[L] || ADVERBS.ko)); }
+
+  /* ── 문구 생성 엔진 ──
+     도입부 × 방문유형 × 원장문장 × 치료문장 × 연결어 × 경험문장(순서 섞임) × 마무리
+     조합이 수천 가지이며, 최근 30개 문구를 기억해 같은 문구가 나오면 자동 재생성합니다. */
+  function composeOnce(){
+    const L = lang || 'ko';
+    const d = DIRECTORS.find(x=>x.key===doctor);
+    const t = TREATMENTS.find(x=>x.key===treat);
+
+    const opener = pick(OPENERS[L] || OPENERS.ko);
+    const visitP = visit ? pick((VISIT_PHRASES[visit][L]) || VISIT_PHRASES[visit].ko) : '';
+
+    let docP = '';
+    if(d && d.key !== 'none'){
+      const tpl = pick(d.phrases[L] || d.phrases.ko);
+      docP = tpl.replace('{name}', d.name[L] || d.name.ko) + ' ';
+    }
+
+    const tPhrase = t ? pick(t.phrases[L] || t.phrases.ko) : '';
+
+    // 원장을 선택했으면 치료 문장은 원장 문장 뒤에 자연스럽게 붙거나 생략(50%)
+    const useTreat = d && d.key !== 'none' ? (Math.random() < 0.6) : true;
+
+    // 경험 문장: 선택 순서와 무관하게 랜덤 순서로 조합
+    const expKeys = [...selectedExps].sort(()=>Math.random()-0.5);
+    const expSentences = expKeys.map((k,i)=>{
+      const e = EXPERIENCES.find(x=>x.key===k);
+      let s = fillAdv(pick(e.phrases[L] || e.phrases.ko), L);
+      if(i > 0){ s = pick(CONNECTORS[L] || CONNECTORS.ko) + s; }
+      return s;
+    });
+
+    const closer = pick(CLOSERS[L] || CLOSERS.ko);
+
+    let parts;
+    if(docP){
+      parts = useTreat
+        ? [opener + visitP + tPhrase, docP + expSentences.join(' '), closer]
+        : [opener + visitP + docP + expSentences.join(' '), closer];
+    } else {
+      parts = [opener + visitP + tPhrase, expSentences.join(' '), closer];
+    }
+    return parts.join(' ').replace(/\s+/g,' ').trim();
+  }
+
+  function generateText(){
+    let text = composeOnce();
+    let tries = 0;
+    while(recentTexts.includes(text) && tries < 10){ text = composeOnce(); tries++; }
+    recentTexts.push(text);
+    if(recentTexts.length > 30) recentTexts.shift();
+    document.getElementById('genText').value = text;
+  }
+
+  document.getElementById('regenBtn').addEventListener('click', generateText);
+  document.getElementById('copyBtn').addEventListener('click', ()=>{
+    const text = document.getElementById('genText').value;
+    navigator.clipboard?.writeText(text).catch(()=>{});
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '복사됨 ✓'; btn.classList.add('copied');
+    setTimeout(()=>{ btn.textContent='복사하기'; btn.classList.remove('copied'); }, 1500);
+  });
+
+  document.getElementById('mainBtn').addEventListener('click', ()=>{
+    const resultCard = document.getElementById('resultCard');
+    resultCard.classList.remove('hidden');
+    if(mode === 'manual'){
+      document.getElementById('resultLabel').textContent = '아래에 리뷰를 자유롭게 작성해주세요';
+      document.getElementById('genText').value = '';
+      document.getElementById('genText').placeholder = '방문 경험을 자유롭게 적어주세요.';
+      document.getElementById('regenBtn').classList.add('hidden');
+    } else {
+      document.getElementById('resultLabel').textContent = 'AI 추천 후기 문구 (직접 수정 가능)';
+      document.getElementById('regenBtn').classList.remove('hidden');
+      generateText();
+    }
+    resultCard.scrollIntoView({behavior:'smooth', block:'center'});
+
+    document.getElementById('bottomBar').innerHTML = `
+      <button class="btn btn-gold" id="goGoogle">⭐ 구글 리뷰 작성하러 가기</button>
+      <button class="btn btn-ghost" id="skipGoogle">나중에 할게요</button>
+    `;
+    document.getElementById('goGoogle').addEventListener('click', ()=>{
+      window.open(GOOGLE_REVIEW_URL, '_blank');
+    });
+    document.getElementById('skipGoogle').addEventListener('click', ()=> finish('오늘도 방문해 주셔서 감사합니다','다음에도 좋은 모습으로 뵙겠습니다.'));
+  });
+
+  document.getElementById('sendFeedback').addEventListener('click', ()=>{
+    finish('소중한 의견 감사합니다','빠른 시일 내 확인 후 필요하면 연락드리겠습니다.');
+  });
+
+  function finish(title, sub){
+    document.getElementById('formArea').classList.add('hidden');
+    document.getElementById('lowRateArea').classList.add('hidden');
+    document.getElementById('rateCard').classList.add('hidden');
+    document.getElementById('bottomBar').classList.add('hidden');
+    document.getElementById('doneTitle').textContent = title;
+    document.getElementById('doneSub').textContent = sub;
+    document.getElementById('doneArea').classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
